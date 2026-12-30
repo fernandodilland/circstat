@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: circstat
+abstract: "Statistics of angles, hours of the day and everything that starts again: mean, deviation, and if they really concentrate"
+type: software
+authors:
+  - given-names: Fernando
+    family-names: Dilland
+    website: https://fernandodilland.com
+repository-code: https://github.com/fernandodilland/circstat
+license: MIT
+version: 1.0.0
+date-released: "2026-12-29"

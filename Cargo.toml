@@ -1,0 +1,27 @@
+[package]
+name = "circstat"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Statistics of angles, hours of the day and everything that starts again: mean, deviation, and if they really concentrate"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/circstat"
+documentation = "https://docs.rs/circstat"
+readme = "README.md"
+keywords = ["circular", "statistics", "angle", "rayleigh", "mean"]
+categories = ["mathematics", "science"]
+exclude = [".github/", "docs/"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1"
+rand = "0.10"
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
