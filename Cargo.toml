@@ -1,6 +1,6 @@
 [package]
 name = "circstat"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Statistics of angles, hours of the day and everything that starts again: mean, deviation, and if they really concentrate"

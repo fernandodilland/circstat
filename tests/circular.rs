@@ -203,6 +203,26 @@ fn one_value() {
     assert!(two.mean().is_some());
 }
 
+/// The sine and the cosine are rounded, and not in the same way on every computer.
+#[test]
+fn equal_values_are_fully_concentrated() {
+    for tenth in 0..3_600 {
+        let value = f64::from(tenth) / 10.0;
+        for times in [1, 2, 3, 7, 1_000_003] {
+            let mut same = Circular::degrees();
+            same.add_many(value, times);
+            assert_eq!(
+                (same.concentration(), same.std_dev(), same.kappa()),
+                (1.0, 0.0, f64::INFINITY),
+                "{times} times {value}"
+            );
+        }
+    }
+    // A real difference, although it is tiny, still counts.
+    let close = Circular::degrees().with([10.0, 10.000_1]);
+    assert!((close.std_dev() / 0.000_05 - 1.0).abs() < 0.01);
+}
+
 #[test]
 fn not_valid() {
     for period in [0.0, -1.0, f64::NAN, f64::INFINITY] {

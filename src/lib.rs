@@ -178,8 +178,9 @@ impl Circular {
     pub fn concentration(&self) -> f64 {
         let [cos, sin] = self.direction();
         let length = cos.hypot(sin);
-        // `min` would hide that it is not a number.
-        if length > 1.0 { 1.0 } else { length }
+        // Equal values give 1 only up to the rounding of the sine and the cosine, which depends on
+        // the computer. If it is not a number, it stays that way.
+        if length > 1.0 - 1e-15 { 1.0 } else { length }
     }
 
     /// The circular standard deviation, in the units of the period. It is similar to the usual
